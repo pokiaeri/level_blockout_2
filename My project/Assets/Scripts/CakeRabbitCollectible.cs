@@ -11,6 +11,16 @@ public class CakeRabbitCollectible : MonoBehaviour
     [SerializeField, Min(0f)] private float bobCyclesPerSecond = 0.8f;
     [SerializeField, Min(0.01f)] private float pickupDuration = 0.45f;
     [SerializeField, Min(0f)] private float pickupRise = 0.35f;
+    [SerializeField] private GameObject pickupVfxPrefab;
+
+    void OnTriggerEnter(Collider other)
+    {
+        if(other.tag == "Player")
+        {
+            Instantiate(pickupVfxPrefab, transform.position, transform.rotation);
+            Destroy(gameObject);
+        }
+    }
 
     private Vector3 startLocalPosition;
     private Vector3 startLocalScale;
